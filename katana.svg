@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 32" width="256" height="32" role="img" aria-label="katana">
+  <!-- blade -->
+  <path d="M6 18 C 48 11.5, 112 10, 174 11 L174 18.5 C 112 17.5, 48 18.5, 6 18 Z"
+        fill="#cfd8dc" stroke="#90a4ae" stroke-width="0.5"/>
+  <!-- hamon (temper line) -->
+  <path d="M18 16.8 C 64 15.4, 120 14.4, 170 14.8"
+        fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity="0.8"/>
+  <!-- tsuba (guard) -->
+  <ellipse cx="178" cy="15" rx="4.5" ry="10.5" fill="#455a64"/>
+  <!-- tsuka (handle) -->
+  <rect x="182.5" y="10.5" width="64" height="9" rx="4.5" fill="#263238"/>
+  <!-- wrap diamonds -->
+  <path d="M192 11.5 l3.5 3.5 -3.5 3.5 -3.5 -3.5 z M204 11.5 l3.5 3.5 -3.5 3.5 -3.5 -3.5 z M216 11.5 l3.5 3.5 -3.5 3.5 -3.5 -3.5 z M228 11.5 l3.5 3.5 -3.5 3.5 -3.5 -3.5 z M240 11.5 l3.5 3.5 -3.5 3.5 -3.5 -3.5 z"
+        fill="#cfd8dc"/>
+</svg>
