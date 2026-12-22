@@ -3,31 +3,54 @@
 # katana 🗡️
 
 A **kata** is one form your project must hold — one perspective, one rule per line, one file in `.katana/`.
-`/use-katana` tests the code against your katas (`kata.md` is the spec for the katas themselves).
-
-## Katas
-
-- e.g. `.katana/security.md`, `.katana/techstack.md`, `.katana/features.md` — one perspective each, ~one screen
-- every `- ` line is a rule — write `prefer …` when it's a preference; prose and headings are commentary
-- `.katana/goals.md` — goals are rules like any kata: hard ones plain, directional ones `prefer …`
-- reuse: copy general katas between projects
-
-## Use
-
-- `/use-katana` → findings
-- `/use-katana security` → one kata
-- `/use-katana --fix` → fix ❌
-- `/use-katana --verbose` → every rule
+`/use-katana` tests the project against your katas and reports what broke, with `file:line`.
 
 ## Install
 
-Copy `skills/use-katana/` into `~/.claude/skills/`.
+A skill for [Claude Code](https://claude.com/claude-code). From a clone of this repo:
+
+```sh
+mkdir -p ~/.claude/skills
+ln -s "$PWD/skills/use-katana" ~/.claude/skills/
+# or, to pin this version: cp -r "$PWD/skills/use-katana" ~/.claude/skills/
+```
+
+## Katas
+
+`.katana/security.md`:
+
+```md
+# security
+
+Internal tool behind a VPN — judge accordingly.
+
+- no secrets in the repo
+- every SQL query is parameterized
+- prefer short-lived tokens
+```
+
+- every `- ` line is a rule; `prefer …` or `avoid … where possible` makes it a preference (⚠️, not ❌)
+- everything else is commentary: it guides the judging, it is never tested
+- one perspective per file, ~one screen: `techstack.md`, `features.md`, `goals.md`…
+- reuse: copy general katas between projects
+- optional: copy [`kata.md`](.katana/kata.md), the spec your katas themselves are checked against
+
+## Use
+
+- `/use-katana` → test everything (several katas: one subagent each), report findings + one small improvement worth making
+- `/use-katana security` → one kata
+- `/use-katana --add "rule"` → test one new rule, then file it in the kata it fits
+- `/use-katana new` → the same for every rule waiting in `.katana/new.md`
+- `--fix` → also fix ❌, apply the improvement and sharpen vague rules; without it, your code is never touched
+- `--verbose` → show ✅ rules too
+
+Every run starts from scratch, and a ✅ needs cited evidence.
 
 ## Automate (optional)
 
 Manual is the default — pick the cadence your token budget likes:
 
 - periodic, while you work: `/loop 1h /use-katana`
-- nudge, ~0 tokens — Stop hook in `.claude/settings.json` reminds you when changes are uncommitted:
-  `{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"git diff --quiet HEAD || echo '🗡️ uncommitted changes — consider /use-katana'"}]}]}}`
-- per PR, off your session: `claude -p "/use-katana"` in CI
+- a nudge, no tokens — a Stop hook in `.claude/settings.json`, shown when changes are uncommitted:
+  `{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"test -z \"$(git status --porcelain)\" || echo '{\"systemMessage\":\"🗡️ uncommitted changes — consider /use-katana\"}'"}]}]}}`
+- per PR: `claude -p "/use-katana"` in CI, with the skill committed to the project's `.claude/skills/` — it prints the report, it doesn't fail the build
